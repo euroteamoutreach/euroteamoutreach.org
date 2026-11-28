@@ -81,6 +81,8 @@ npm run lint          # markdownlint + prettier
 
 Hugo version is pinned in `netlify.toml`. Node 22 target runtime.
 
+**Future-dated posts publish themselves.** Production builds leave out posts dated after the build. `.github/workflows/scheduled-publish.yml` runs daily at 05:00 UTC, and if `scripts/posts-due.sh` finds a non-draft post dated today, it POSTs a Netlify build hook (repo secret `NETLIFY_BUILD_HOOK`). Other days build nothing. So a post can be merged early and goes live, with its feed item and MailChimp email, on its date. Keep post dates date-only (`"YYYY-MM-DD"`, as the archetype writes them). To publish a post whose day's run failed, run `gh workflow run "Scheduled Publish" -f date=YYYY-MM-DD` with its date.
+
 ## Architecture
 
 > Filled in as the build lands. The settled shape:
