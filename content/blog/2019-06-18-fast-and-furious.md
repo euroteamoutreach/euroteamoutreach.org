@@ -3,7 +3,10 @@ title: Fast and Furious
 date: 2019-06-18
 author: Kade Bloom
 description: 'Week 1 of CMO 2019: arrivals, lost luggage and twisted ankles, film invitations in the villages, and a survey outreach with Good and Evil.'
-tags: []
+tags:
+- cmo
+- good-and-evil
+- bible-first
 cover: blog/2019/good-and-evil-bundles
 caption: Ralph prepares shrink-wrapped Good and Evil books for the survey outreach on Friday. Each book was bundled with a starter packet for our Bible First correspondence course.
 slug: 2019-06-18-fast-and-furious

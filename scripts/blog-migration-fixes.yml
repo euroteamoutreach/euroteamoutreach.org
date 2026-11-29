@@ -8,6 +8,8 @@
 #   posts:  per post, keyed by the new slug:
 #     description  card text, meta description and share text (required; the
 #                  legacy posts had none)
+#     tags         lowercase, hyphenated, spelled as on ofreport.com where the
+#                  two blogs share a subject (required)
 #     body         exact-match replacements in the converted body; each `from`
 #                  must occur exactly once or the run fails
 #     caption      the same, for the cover caption
@@ -46,8 +48,10 @@ alts:
 
 posts:
   2017-12-09-cmo-is-back:
+    tags: [cmo]
     description: "Carpathian Mountain Outreach returns in the summer of 2018 for its eleventh project. The dates, the cost, and how to apply."
   2018-01-18-national-missionaries:
+    tags: [team, good-and-evil]
     body:
       # The Zhylavys left ETO in 2019 and their bio page is gone (404 on the
       # legacy site too), so the button to it and its lead-in go.
@@ -55,42 +59,61 @@ posts:
         to: ""
     description: "Meet Tolik and Nastia Zhylavy, ETO’s first Ukrainian family to join the team as full-time missionaries, and the work they are doing in Lviv."
   2018-03-10-translation-complete:
+    tags: [good-and-evil]
     description: "The new Ukrainian translation of Good and Evil is finished. What remains before the second printing: layout, a second read-through, printing and delivery."
   2018-07-13-cmo-begins:
+    tags: [cmo]
     description: "CMO 2018 is under way. A first look at the team and a day of inviting two Carpathian villages to Sunday’s film showings."
   2018-07-17-strength-and-courage:
+    tags: [cmo]
     description: "Week 1 of CMO 2018: the team arrives in Lviv, settles in, and begins street preaching and literature work."
   2018-07-24-go-forward:
+    tags: [cmo]
     description: "Week 2 of CMO 2018: a literature campaign in Lutsk, Bible surveys and street preaching, and a film showing in the Carpathian village of Bystrytsya-Hirska."
   2018-07-31-milestones:
+    tags: [cmo, good-and-evil, bible-first]
     description: "Week 3 of CMO 2018: 48,800 tracts in Rivne, street preaching in Lviv, a film showing in Smil’na, and two million pieces of literature since CMO began."
   2018-08-07-push-for-the-summit:
+    tags: [cmo, good-and-evil]
     description: "The last week of CMO 2018: a missions conference and the hike to the summit of Mt. Parashka."
   2018-08-30-delivered:
+    tags: [good-and-evil]
     description: "After more than a year of translation, design and logistics, the new Ukrainian edition of Good and Evil arrives in Lviv by the truckload."
   2018-09-28-cmo-recap:
+    tags: [cmo]
     description: "A look back at CMO 2018: the team, the numbers, and what we learned from five questions about the Bible asked on the streets of Ukraine."
   2018-10-25-beals-left-eto:
+    tags: [team, bible-first]
     description: "Jessie and Teresa Beal have resigned from Euro Team Outreach. A look back at our years of service together, and answers to the obvious questions."
   2019-01-16-cmo-comes-a-little-early:
+    tags: [cmo]
     description: "Registration is open for CMO 2019, which starts earlier than usual, on June 13. The dates, the cost, and how to apply."
   2019-06-18-fast-and-furious:
+    tags: [cmo, good-and-evil, bible-first]
     description: "Week 1 of CMO 2019: arrivals, lost luggage and twisted ankles, film invitations in the villages, and a survey outreach with Good and Evil."
   2019-06-26-pushing-through-week-2:
+    tags: [cmo, good-and-evil]
     description: "Week 2 of CMO 2019: a film showing in the Carpathian village of Rozluch and nearly 46,000 tracts delivered in Rivne."
   2019-07-02-onward-and-upward:
+    tags: [cmo, good-and-evil, bible-first]
     description: "Week 3 of CMO 2019: the climb to the summit of Mt. Parashka, with a stray dog that joined the hike."
   2019-07-11-the-last-stretch:
+    tags: [cmo, good-and-evil, bible-first]
     description: "The last week of CMO 2019: a van that wouldn’t cooperate, 33,000 Bible First invitations in Lutsk, and surveys and street preaching downtown."
   2019-08-26-farewell-zhylavys:
+    tags: [team, good-and-evil]
     description: "After two years with ETO, the Zhylavy family is leaving the mission. Anatoli explains their decision in his own words."
   2019-09-03-cmo-2019-recap:
+    tags: [cmo]
     description: "A look back at CMO 2019, our twelfth project: the team, the numbers, and what Ukrainians told us about the Bible."
   2020-01-17-cmo-is-back-for-2020:
+    tags: [cmo]
     description: "Registration is open for CMO 2020. The dates, the deadline, the cost, and where to download the application."
   2021-03-02-cmo-in-a-covid-world:
+    tags: [cmo]
     description: "COVID-19 cancelled CMO 2020 and delays it again in 2021. Meanwhile, two CMO alumni are leading an outreach in the States: Rocky Mountain Outreach 2021."
   2022-01-10-gearing-up-for-cmo-2022:
+    tags: [cmo, war]
     description: "We are planning CMO 2022, and for the first time it is open to young ladies. The dates, the details, and our thinking on the situation with russia."
     body:
       - from: "We’re not the only ones who love outdoor adventures, apparently. Russia has been holding"
@@ -98,24 +121,31 @@ posts:
       - from: "a little camping project of their own lately,"
         to: "a little camping project of their own,"
   2022-05-27-cmo-the-war-the-future:
+    tags: [cmo, war]
     description: "The war has forced us to cancel CMO 2022. Where our team is now, and how we see the future of the work in Ukraine."
   2023-03-13-cmo-returns:
+    tags: [cmo, war]
     body:
       - from: "Russia’s offensive operations have largely bogged down in the east and south, and their"
         to: "In the east and south, russia’s offensive operations have largely bogged down, and their"
     description: "After three years of cancellations, CMO returns in 2023. Why we believe western Ukraine is safe enough, and how to pre-register."
   2023-04-20-time-to-go:
+    tags: [cmo, war]
     description: "Registration for CMO 2023 is open, the first in nearly four years. The dates, the deadline, the cost, and how to apply."
   2023-08-15-lights-in-a-dark-time:
+    tags: [cmo, war, good-and-evil]
     body:
       - from: "Russian planes were in the air,"
         to: "There were russian planes in the air,"
     description: "Week 1 of CMO 2023, the first project during the war: air raid sirens, a flight into Krakow, and the Gospel shared in the mountains and on the streets."
   2023-08-22-a-full-week:
+    tags: [cmo, good-and-evil]
     description: "Week 2 of CMO 2023: an out-of-town literature campaign, one-on-one street ministry, and another outreach in the Carpathians."
   2023-09-11-music-and-mountains:
+    tags: [cmo, good-and-evil]
     description: "The last week of CMO 2023: singing for wounded soldiers in a Lviv hospital, and the climb to the summit of Mt. Parashka."
   2025-04-07-when-is-daddy-coming-home:
+    tags: [war]
     # Lifted word for word from the post, so the card adds no new prose about Serhii.
     description: "“When is Daddy coming home?” This is a question all children ask, and it points to a promise all good parents make."
     body:
@@ -126,4 +156,5 @@ posts:
       - from: "{{< button href=\"/give/\" text=\"Donate Now\" >}}"
         to: "{{< button fund=\"fallen-defender\" text=\"Donate Now\" >}}"
   2025-08-31-announcing-ukraine-gospel-outreach:
+    tags: [ugo, cmo, war, good-and-evil, bible-first]
     description: "After 13 projects over 17 years, we are sunsetting CMO. Introducing our next initiative in evangelism and discipleship: Ukraine Gospel Outreach."

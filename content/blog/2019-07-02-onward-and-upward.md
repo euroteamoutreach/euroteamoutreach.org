@@ -3,7 +3,10 @@ title: Onward and Upward!
 date: 2019-07-02
 author: Nelson Shirk
 description: 'Week 3 of CMO 2019: the climb to the summit of Mt. Parashka, with a stray dog that joined the hike.'
-tags: []
+tags:
+- cmo
+- good-and-evil
+- bible-first
 cover: blog/2019/parashka-summit
 caption: The CMO guys stand at the summit of Mt. Parashka.
 slug: 2019-07-02-onward-and-upward

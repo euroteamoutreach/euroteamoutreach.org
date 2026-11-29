@@ -3,7 +3,8 @@ title: CMO is Back!
 date: 2017-12-09
 author: Joshua Steele
 description: Carpathian Mountain Outreach returns in the summer of 2018 for its eleventh project. The dates, the cost, and how to apply.
-tags: []
+tags:
+- cmo
 cover: blog/2017/cmo-is-back
 caption: Today we’re excited to announce that CMO is coming back in the summer of 2018! Read on to get the details and learn how to apply.
 slug: 2017-12-09-cmo-is-back

@@ -3,7 +3,9 @@ title: CMO Returns
 date: 2023-03-13
 author: Joshua Steele
 description: After three years of cancellations, CMO returns in 2023. Why we believe western Ukraine is safe enough, and how to pre-register.
-tags: []
+tags:
+- cmo
+- war
 cover: blog/2023/carpathian-7437720
 caption: Ukraine’s Carpathian Mountains
 slug: 2023-03-13-cmo-returns

@@ -3,7 +3,8 @@ title: Strength and Courage
 date: 2018-07-17
 author: Andrew Howard
 description: 'Week 1 of CMO 2018: the team arrives in Lviv, settles in, and begins street preaching and literature work.'
-tags: []
+tags:
+- cmo
 cover: blog/2018/ben-preaching-lviv
 caption: Ben Sargent preaches the Gospel in central Lviv as Nathan Day draws.
 slug: 2018-07-17-strength-and-courage

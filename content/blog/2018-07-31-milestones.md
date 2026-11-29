@@ -3,7 +3,10 @@ title: Milestones
 date: 2018-07-31
 author: Elliot Shupe
 description: 'Week 3 of CMO 2018: 48,800 tracts in Rivne, street preaching in Lviv, a film showing in Smil’na, and two million pieces of literature since CMO began.'
-tags: []
+tags:
+- cmo
+- good-and-evil
+- bible-first
 cover: blog/2018/rivne-2-million
 caption: At the conclusion of the Rivne campaign, the CMO men paused to celebrate the passing of yet another milestone in CMO history. As of July 27, 2018, CMO teams have distributed over 2 million pieces of Bible literature in Ukraine. To God be the glory!
 slug: 2018-07-31-milestones

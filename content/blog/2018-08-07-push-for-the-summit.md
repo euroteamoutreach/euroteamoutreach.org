@@ -3,7 +3,9 @@ title: Push for the Summit
 date: 2018-08-07
 author: William West
 description: 'The last week of CMO 2018: a missions conference and the hike to the summit of Mt. Parashka.'
-tags: []
+tags:
+- cmo
+- good-and-evil
 cover: blog/2018/andrew-elliot-summit
 caption: Andrew Joyner and Elliot Shupe celebrate on the summit of Mt. Parashka.
 slug: 2018-08-07-push-for-the-summit

@@ -3,7 +3,8 @@ title: Delivered!
 date: 2018-08-30
 author: Joshua Steele
 description: After more than a year of translation, design and logistics, the new Ukrainian edition of Good and Evil arrives in Lviv by the truckload.
-tags: []
+tags:
+- good-and-evil
 cover: blog/2018/delivered
 caption: After more than a year of work on translation, graphics, editing, and logistics, the Ukrainian edition of Good and Evil is here!
 slug: 2018-08-30-delivered
