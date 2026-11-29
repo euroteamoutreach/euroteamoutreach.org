@@ -80,7 +80,7 @@
 #   Fill in `trip:` below. The copy on /ugo/ and home goes back to "we're
 #   going back" with the dates; delete it again when that project starts.
 # ─────────────────────────────────────────────────────────────────────────────
-phase: wrapup
+phase: offseason
 # The featured project: a file name in data/ugo/projects/, in quotes.
 current: "2026"
 
