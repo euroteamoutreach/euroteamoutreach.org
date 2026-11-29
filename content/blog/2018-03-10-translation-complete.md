@@ -3,7 +3,8 @@ title: Translation Complete!
 date: 2018-03-10
 author: Joshua Steele
 description: 'The new Ukrainian translation of Good and Evil is finished. What remains before the second printing: layout, a second read-through, printing and delivery.'
-tags: []
+tags:
+- good-and-evil
 cover: blog/2018/ge-shiny
 caption: Today, we’re very excited to announce that the translation of Good and Evil into Ukrainian is complete!
 slug: 2018-03-10-translation-complete

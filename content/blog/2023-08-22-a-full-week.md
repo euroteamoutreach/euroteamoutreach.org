@@ -3,7 +3,9 @@ title: A Full Week
 date: 2023-08-22
 author: Bill Thompson
 description: 'Week 2 of CMO 2023: an out-of-town literature campaign, one-on-one street ministry, and another outreach in the Carpathians.'
-tags: []
+tags:
+- cmo
+- good-and-evil
 cover: blog/2023/cmo-2023-team-walking
 caption: This week, the team hit the ground running with an out-of-town literature campaign, one-on-one street ministry, and another outreach in the Carpathians.
 slug: 2023-08-22-a-full-week

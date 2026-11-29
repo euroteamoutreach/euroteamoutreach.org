@@ -3,7 +3,9 @@ title: Farewell to the Zhylavy’s
 date: 2019-08-26
 author: Joshua Steele
 description: After two years with ETO, the Zhylavy family is leaving the mission. Anatoli explains their decision in his own words.
-tags: []
+tags:
+- team
+- good-and-evil
 cover: blog/2018/zhylavy-family-2
 caption: 'The Zhylavy Family: Anatoli, Anastasia, Kateryna, Valentyna, Hanna and Lukian'
 slug: 2019-08-26-farewell-zhylavys

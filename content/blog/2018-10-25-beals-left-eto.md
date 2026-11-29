@@ -3,7 +3,9 @@ title: The Beals Have Left ETO
 date: 2018-10-25
 author: Joshua Steele
 description: Jessie and Teresa Beal have resigned from Euro Team Outreach. A look back at our years of service together, and answers to the obvious questions.
-tags: []
+tags:
+- team
+- bible-first
 cover: blog/2018/beal-family
 caption: Jessie and Teresa Beal with their two daughters Alexandria (left) and Cassia (right)
 slug: 2018-10-25-beals-left-eto

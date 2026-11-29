@@ -3,7 +3,12 @@ title: Announcing Ukraine Gospel Outreach
 date: 2025-08-31
 author: Joshua Steele
 description: 'After 13 projects over 17 years, we are sunsetting CMO. Introducing our next initiative in evangelism and discipleship: Ukraine Gospel Outreach.'
-tags: []
+tags:
+- ugo
+- cmo
+- war
+- good-and-evil
+- bible-first
 cover: blog/2025/ugo-begins-cover
 caption: 'Many of our readers will recall Carpathian Mountain Outreach (CMO), an annual short-term missions initiative we began back in 2006. After 13 projects spanning 17 years (2006–2023), the time has come to sunset CMO. Today, we are announcing our next major initiative in discipleship and evangelism: Ukraine Gospel Outreach (UGO). Please take a few moments to read this update and discover what we have planned and how you can get involved. The harvest fields have never been whiter.'
 slug: 2025-08-31-announcing-ukraine-gospel-outreach

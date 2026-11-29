@@ -3,7 +3,8 @@ title: Go Forward
 date: 2018-07-24
 author: Andrew Joyner
 description: 'Week 2 of CMO 2018: a literature campaign in Lutsk, Bible surveys and street preaching, and a film showing in the Carpathian village of Bystrytsya-Hirska.'
-tags: []
+tags:
+- cmo
 cover: blog/2018/bys-hirska-showing
 caption: People from the village of Bystrytsya-Hirska view the film.
 slug: 2018-07-24-go-forward

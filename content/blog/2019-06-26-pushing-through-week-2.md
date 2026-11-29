@@ -3,7 +3,9 @@ title: Pushing Through Week 2
 date: 2019-06-26
 author: Cornelius Wiebe
 description: 'Week 2 of CMO 2019: a film showing in the Carpathian village of Rozluch and nearly 46,000 tracts delivered in Rivne.'
-tags: []
+tags:
+- cmo
+- good-and-evil
 cover: blog/2019/film-showing-in-rozluch
 caption: We had a good crowd of about 20 people who attended the film showing this week in the Carpathian village of Rozluch.
 slug: 2019-06-26-pushing-through-week-2

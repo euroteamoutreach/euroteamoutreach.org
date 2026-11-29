@@ -29,7 +29,7 @@
 #     start of a sentence or inside a quotation, which are reported.
 #
 # Every hand decision lives in scripts/blog-migration-fixes.yml (descriptions,
-# alt text, exact-match text replacements), so a --force re-run reproduces the
+# tags, alt text, exact-match text replacements), so a --force re-run reproduces the
 # manual fix pass instead of wiping it.
 #
 # Outputs:
@@ -527,7 +527,7 @@ module Migrate
       "date" => Date.parse(date),
       "author" => author,
       "description" => present?(description) ? description : nil,
-      "tags" => [],
+      "tags" => Array(post_fixes["tags"]),
       "cover" => cover_id,
       "caption" => caption,
       "slug" => slug,
@@ -542,6 +542,7 @@ module Migrate
       images: ctx[:images],
       missing_required: REQUIRED_FIELDS.reject { |f| f == "aliases" ? out[f]&.any? : present?(out[f]) },
       description_written: present?(post_fixes["description"]),
+      tagged: Array(post_fixes["tags"]).any?,
       gaps: GAP_PATTERNS.select { |_, re| body.match?(re) || caption.to_s.match?(re) }.keys,
       residual: RESIDUAL_PATTERNS.select { |_, re| body.match?(re) }.keys,
       missing_alt: ctx[:missing_alt],
@@ -674,6 +675,7 @@ module Migrate
       ["Post count: #{total} in == #{written.size + skipped.size} out", failures.empty? && written.size + skipped.size == total],
       ["Required front matter present", results.all? { |r| r[:missing_required].empty? }],
       ["Descriptions hand-written for every post", results.all? { |r| r[:description_written] }],
+      ["Every post tagged", results.all? { |r| r[:tagged] }],
       ["Zero conversion gaps", results.all? { |r| r[:gaps].empty? }],
       ["Every figure has a caption or alt", results.all? { |r| r[:missing_alt].empty? }],
       ["Public IDs unique (one source each)", images[:collisions].empty?],

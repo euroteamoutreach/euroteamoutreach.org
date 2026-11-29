@@ -3,7 +3,8 @@ title: CMO in a COVID-19 World
 date: 2021-03-02
 author: Joshua Steele
 description: 'COVID-19 cancelled CMO 2020 and delays it again in 2021. Meanwhile, two CMO alumni are leading an outreach in the States: Rocky Mountain Outreach 2021.'
-tags: []
+tags:
+- cmo
 cover: blog/2021/mountain-pointing
 caption: Sometimes the goal seems far away, but victory comes through perseverance.
 slug: 2021-03-02-cmo-in-a-covid-world

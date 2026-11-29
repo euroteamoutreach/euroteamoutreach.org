@@ -3,7 +3,10 @@ title: The Last Stretch
 date: 2019-07-11
 author: Raphaël Villeneuve
 description: 'The last week of CMO 2019: a van that wouldn’t cooperate, 33,000 Bible First invitations in Lutsk, and surveys and street preaching downtown.'
-tags: []
+tags:
+- cmo
+- good-and-evil
+- bible-first
 cover: blog/2019/preaching-crowd
 caption: Rebekah Steele holds the front line of our starter crowd as onlookers gather around and behind her to listen to the preaching.
 slug: 2019-07-11-the-last-stretch

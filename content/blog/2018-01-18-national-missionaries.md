@@ -3,7 +3,9 @@ title: National Missionaries
 date: 2018-01-18
 author: Joshua Steele
 description: Meet Tolik and Nastia Zhylavy, ETO’s first Ukrainian family to join the team as full-time missionaries, and the work they are doing in Lviv.
-tags: []
+tags:
+- team
+- good-and-evil
 cover: blog/2018/zhylavy-family
 caption: This summer, ETO welcomed our first Ukrainian family as full-time staff members. We’d like to tell you about their family and their ministry!
 slug: 2018-01-18-national-missionaries

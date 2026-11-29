@@ -3,7 +3,9 @@ title: Music and Mountains
 date: 2023-09-11
 author: Joshua Steele
 description: 'The last week of CMO 2023: singing for wounded soldiers in a Lviv hospital, and the climb to the summit of Mt. Parashka.'
-tags: []
+tags:
+- cmo
+- good-and-evil
 cover: blog/2023/cmo-2023-parashka-hike
 caption: Joshua, Nathan, and Bill pause for a selfie on the way to the summit of Mt. Parashka.
 slug: 2023-09-11-music-and-mountains

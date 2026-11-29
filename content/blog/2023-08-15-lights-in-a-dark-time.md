@@ -3,7 +3,10 @@ title: Lights in a Dark Time
 date: 2023-08-15
 author: Nathan Day
 description: 'Week 1 of CMO 2023, the first project during the war: air raid sirens, a flight into Krakow, and the Gospel shared in the mountains and on the streets.'
-tags: []
+tags:
+- cmo
+- war
+- good-and-evil
 cover: blog/2023/cmo-2023-camp-site
 caption: CMO is back! In the mountains, on the streets, and even on the stage — anywhere we can share the light of Christ.
 slug: 2023-08-15-lights-in-a-dark-time

@@ -3,7 +3,8 @@ title: CMO Comes a Little Early This Year!
 date: 2019-01-16
 author: Joshua Steele
 description: Registration is open for CMO 2019, which starts earlier than usual, on June 13. The dates, the cost, and how to apply.
-tags: []
+tags:
+- cmo
 cover: blog/2019/cmo-2018-team
 caption: The CMO 2018 team
 slug: 2019-01-16-cmo-comes-a-little-early

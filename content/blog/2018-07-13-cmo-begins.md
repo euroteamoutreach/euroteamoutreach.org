@@ -3,7 +3,8 @@ title: CMO Begins
 date: 2018-07-13
 author: Joshua Steele
 description: CMO 2018 is under way. A first look at the team and a day of inviting two Carpathian villages to Sunday’s film showings.
-tags: []
+tags:
+- cmo
 cover: blog/2018/cmo-2018-team
 caption: 'CMO 2018 is here, and God has given us a great team! From the left: Tolik Zhylavy, Andrew Howard, Andrew Joyner, Nathan Day, Jessie Beal, Joshua Steele, Elliot Shupe, Ben Sargent, William West, Isaiah Mahlstedt'
 slug: 2018-07-13-cmo-begins
