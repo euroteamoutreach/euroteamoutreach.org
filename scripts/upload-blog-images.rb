@@ -6,8 +6,12 @@
 # posts.
 #
 # Reads tmp/blog-migration/images.tsv (type, public ID, source), written by
-# migrate.rb. A source is a local file, or a URL that Cloudinary fetches
-# itself (the video on the legacy asset host).
+# migrate.rb, or the manifest given with --manifest: a new post's images are
+# listed in scripts/blog-images/<post>.tsv, kept so their origin is on record.
+# A source is a local file, or a URL that Cloudinary fetches itself (the
+# legacy video; a new post's photos copied from Joshua's own account).
+#
+#   ruby scripts/upload-blog-images.rb --manifest scripts/blog-images/<post>.tsv
 #
 # Uploads through the signed Upload API with explicit public IDs, because UI
 # uploads add a random suffix (…_pgk6xo) that the posts could not predict.
@@ -39,12 +43,12 @@ require "uri"
 require "digest"
 require "optparse"
 
-MANIFEST = File.expand_path("../tmp/blog-migration/images.tsv", __dir__)
+DEFAULT_MANIFEST = File.expand_path("../tmp/blog-migration/images.tsv", __dir__)
 CLOUD_BASE = File.read(File.expand_path("../hugo.toml", __dir__))[/cloudinaryBase\s*=\s*"([^"]+)"/, 1]
 
-def load_rows
-  abort "No manifest at #{MANIFEST}; run scripts/migrate.rb first" unless File.exist?(MANIFEST)
-  File.readlines(MANIFEST, chomp: true).map { |line| line.split("\t", 3) }
+def load_rows(manifest)
+  abort "No manifest at #{manifest}" unless File.exist?(manifest)
+  File.readlines(manifest, chomp: true).map { |line| line.split("\t", 3) }
 end
 
 def credentials
@@ -76,11 +80,13 @@ ensure
 end
 
 verify = false
+manifest = DEFAULT_MANIFEST
 OptionParser.new do |o|
   o.on("--verify", "Check every public ID delivers from Cloudinary") { verify = true }
+  o.on("--manifest PATH", "Read this manifest instead of the migration's") { |p| manifest = File.expand_path(p) }
 end.parse!
 
-rows = load_rows
+rows = load_rows(manifest)
 
 if verify
   cdn = URI(CLOUD_BASE)
