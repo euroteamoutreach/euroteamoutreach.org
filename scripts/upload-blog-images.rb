@@ -8,29 +8,31 @@
 # Reads tmp/blog-migration/images.tsv (type, public ID, source), written by
 # migrate.rb, or the manifest given with --manifest: a new post's images are
 # listed in scripts/blog-images/<post>.tsv, kept so their origin is on record.
-# A source is a local file, or a URL that Cloudinary fetches itself (the
-# legacy video; a new post's photos copied from Joshua's own account).
-#
-#   ruby scripts/upload-blog-images.rb --manifest scripts/blog-images/<post>.tsv
+# Each line is tab-separated: type, public ID, source. Blank lines and lines
+# starting with # are ignored. A source is a local file, or a URL that
+# Cloudinary fetches itself (the legacy video; a new post's photos copied
+# from Joshua's own account).
 #
 # Uploads through the signed Upload API with explicit public IDs, because UI
 # uploads add a random suffix (…_pgk6xo) that the posts could not predict.
 # overwrite=false makes a re-run safe: an ID that already exists is left as
 # it is, so an interrupted run can simply be run again.
 #
-# Credentials come from CLOUDINARY_URL (cloudinary://key:secret@cloud) in the
-# environment. They are never written to the repo. Keep them in a file
-# outside it and source that file for the run:
+# Credentials come from CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET in the
+# environment and are never written to disk. Keep 1Password references to them
+# (op://<vault>/<item>/<field>) in an env file outside the repo and run through
+# `op run`, which hands the secret to this one process:
 #
-#   set -a; source ~/.config/eto/cloudinary.env; set +a
-#   ruby scripts/upload-blog-images.rb            # upload what is missing
-#   ruby scripts/upload-blog-images.rb --verify   # check every ID delivers (no credentials needed)
+#   op run --env-file <secrets file> -- \
+#     ruby scripts/upload-blog-images.rb --manifest scripts/blog-images/<post>.tsv
+#   ruby scripts/upload-blog-images.rb --manifest scripts/blog-images/<post>.tsv --verify
 #
-# The env file holds one line, CLOUDINARY_URL=cloudinary://KEY:SECRET@euro-team-outreach
-# (chmod 600). Make a dedicated key for the run in the Cloudinary console
-# (Settings → API Keys → Generate New API Key, role Master Admin: the
-# read-only roles cannot upload) and delete it afterwards. Leave the
-# account's original "root" key alone; Bible First Online v1 may use it.
+# --verify checks that every ID delivers and needs no credentials. Without
+# --manifest, both read the migration's tmp/blog-migration/images.tsv.
+#
+# The key is a dedicated, standing one for blog uploads with the Master Admin
+# role; Media Library User and Viewer cannot upload. Leave the account's
+# original "root" key alone; Bible First Online v1 may use it.
 #
 # The account's upload limit is 100 MB. The legacy video was 592 MB, so it
 # was re-encoded (ffmpeg, libx264 crf 23, maxrate 2M, 720p) and uploaded from
@@ -45,24 +47,28 @@ require "optparse"
 
 DEFAULT_MANIFEST = File.expand_path("../tmp/blog-migration/images.tsv", __dir__)
 CLOUD_BASE = File.read(File.expand_path("../hugo.toml", __dir__))[/cloudinaryBase\s*=\s*"([^"]+)"/, 1]
+CLOUD = CLOUD_BASE.split("/").last
 
 def load_rows(manifest)
   abort "No manifest at #{manifest}" unless File.exist?(manifest)
-  File.readlines(manifest, chomp: true).map { |line| line.split("\t", 3) }
+  File.readlines(manifest, chomp: true)
+      .reject { |line| line.strip.empty? || line.start_with?("#") }
+      .map { |line| line.split("\t", 3) }
 end
 
 def credentials
-  url = ENV.fetch("CLOUDINARY_URL") { abort "CLOUDINARY_URL is not set (source your env file first)" }
-  m = url.match(%r{\Acloudinary://([^:]+):([^@]+)@(.+)\z}) or abort "CLOUDINARY_URL is not cloudinary://key:secret@cloud"
-  { key: m[1], secret: m[2], cloud: m[3] }
+  key = ENV.fetch("CLOUDINARY_API_KEY") { abort "CLOUDINARY_API_KEY is not set (run through op run)" }
+  secret = ENV.fetch("CLOUDINARY_API_SECRET") { abort "CLOUDINARY_API_SECRET is not set (run through op run)" }
+  { key: key, secret: secret }
 end
 
 # Signed upload over an open connection to api.cloudinary.com. The signature
 # covers every param except file, api_key and the resource type, sorted by
 # name (Cloudinary's signing rules). A URL source is fetched by Cloudinary.
+# This account uses fixed folders, so the folder comes from the public ID
+# itself; no asset_folder param.
 def upload(http, type, public_id, source, creds)
   params = {
-    "asset_folder" => File.dirname(public_id),
     "overwrite" => "false",
     "public_id" => public_id,
     "timestamp" => Time.now.to_i.to_s
@@ -71,8 +77,8 @@ def upload(http, type, public_id, source, creds)
   params["signature"] = Digest::SHA1.hexdigest(to_sign + creds[:secret])
   params["api_key"] = creds[:key]
 
-  req = Net::HTTP::Post.new("/v1_1/#{creds[:cloud]}/#{type}/upload")
-  file = source.start_with?("http") ? source : File.open(source, "rb")
+  req = Net::HTTP::Post.new("/v1_1/#{CLOUD}/#{type}/upload")
+  file = source.start_with?("http") ? source : File.open(File.expand_path(source), "rb")
   req.set_form([["file", file], *params.to_a], "multipart/form-data")
   http.request(req)
 ensure
