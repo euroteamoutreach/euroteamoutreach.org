@@ -109,7 +109,18 @@ Photographic images are served through **ETO's existing Cloudinary account** (al
 - **Cloudinary** → photographs.
 - **Hugo's native pipeline** → structural assets, SVGs, inline icons (Heroicons).
 
-🔒 **No secrets in this repo.** Delivery needs only the **cloud name**, which is public and lives in `hugo.toml`. The API key/secret are needed only to _upload_ — done via the Cloudinary UI or a local CLI with env vars (or Netlify env vars if ever automated). **Never commit them.**
+🔒 **No secrets in this repo.** Delivery needs only the **cloud name**, which is public and lives in `hugo.toml`. The API key/secret are needed only to _upload_, and they come from 1Password at run time (see "New post images" below). **Never commit them.**
+
+### New post images
+
+Upload a post's photos with `scripts/upload-blog-images.rb`, not the Cloudinary console. Console uploads add a random suffix to every public ID (`IMG_4322_ke0gf4`); the script uses IDs you choose, so the post can reference them before the upload.
+
+1. List the photos in `scripts/blog-images/<post>.tsv`, one per line, tab-separated: `image`, a public ID under `blog/YYYY/<post>/` with a descriptive name, and the source (a local file or a URL).
+2. Upload: `op run --env-file <secrets file> -- ruby scripts/upload-blog-images.rb --manifest scripts/blog-images/<post>.tsv`. Re-runs are safe; existing IDs are skipped.
+3. Verify: the same command with `--verify` (no credentials needed). Every ID must deliver.
+4. Reference the IDs in the post and commit the manifest with it, as the record of where each photo came from.
+
+Credentials are `CLOUDINARY_API_KEY` / `CLOUDINARY_API_SECRET`, held in 1Password as a standing Master Admin key used only for blog uploads; the secrets file outside the repo holds `op://<vault>/<item>/<field>` references, which `op run` resolves for that one process.
 
 ### Analytics — Umami
 
