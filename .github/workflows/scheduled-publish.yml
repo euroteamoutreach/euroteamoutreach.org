@@ -1,29 +1,28 @@
 name: Scheduled Publish
 
 # The site is static, so a future-dated post appears only when a production
-# build runs on or after its date. Once a day this checks for a post dated
-# today (scripts/posts-due.sh) and, only if there is one, triggers a Netlify
-# production build of main. Days with nothing due build nothing.
+# build runs on or after its date. Every four hours this looks for a post that
+# is due but not yet live (scripts/posts-due.sh: not a draft, dated on or
+# before today UTC, missing from the production sitemap) and, only if there is
+# one, triggers a Netlify production build of main. Otherwise nothing builds.
 #
-# Date-only front matter is midnight UTC, so the 05:00 UTC run (07:00 Kyiv)
-# includes anything dated today, hours before MailChimp's RSS campaign reads
-# the feed. Mirrors ofreport.com's scheduled-deploy.yml; the date check is the
-# one difference, since this blog posts a few times a year.
+# GitHub's scheduled runs are best effort: they can start hours late or be
+# dropped, and top-of-hour slots are the busiest. Hence the off-peak minute,
+# several runs a day, and a gate that checks the live site instead of the
+# calendar: each post builds once (later runs find it live), and a missed run
+# is caught up by the next one. If a build fails, the next run tries again.
 #
-# Manual run: gh workflow run "Scheduled Publish" [-f date=YYYY-MM-DD]
-# With a date, it checks that day instead of today. A production build never
-# includes a post dated after the build, so this is safe; use it to test the
-# trigger, or to publish a post whose day's run failed (pass its date).
+# Date-only front matter is midnight UTC. The 00:23, 04:23, 08:23 and 12:23
+# UTC runs all come before MailChimp's "ETO Blog" campaign reads the feed
+# (9:00 Central, 15:00 UTC). Mirrors ofreport.com's scheduled-deploy.yml.
+#
+# Manual run: gh workflow run "Scheduled Publish"
+# Same check as a scheduled run; safe at any time.
 
 on:
   schedule:
-    - cron: "0 5 * * *"
+    - cron: "23 */4 * * *"
   workflow_dispatch:
-    inputs:
-      date:
-        description: "Check this day (YYYY-MM-DD) instead of today"
-        required: false
-        type: string
 
 permissions:
   contents: read
@@ -37,16 +36,14 @@ jobs:
 
       - name: Find posts due
         id: due
-        env:
-          DAY: ${{ inputs.date }}
         run: |
-          if posts=$(scripts/posts-due.sh ${DAY:+"$DAY"}); then
-            echo "Due: $posts"
+          if posts=$(scripts/posts-due.sh); then
+            echo "Due and not yet live: $posts"
             echo "build=true" >> "$GITHUB_OUTPUT"
           else
             status=$?
             [ "$status" -eq 1 ] || exit "$status"
-            echo "No post due ${DAY:-today}; nothing to build."
+            echo "No post due; nothing to build."
           fi
 
       - name: POST to Netlify build hook
