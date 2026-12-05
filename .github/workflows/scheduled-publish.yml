@@ -14,10 +14,20 @@ name: Scheduled Publish
 #
 # Date-only front matter is midnight UTC. The 00:23, 04:23, 08:23 and 12:23
 # UTC runs all come before MailChimp's "ETO Blog" campaign reads the feed
-# (9:00 Central, 15:00 UTC). Mirrors ofreport.com's scheduled-deploy.yml.
+# (9:00 Central, 15:00 UTC).
 #
-# Manual run: gh workflow run "Scheduled Publish"
-# Same check as a scheduled run; safe at any time.
+# On only while a post is waiting. Between scheduled posts this workflow is
+# turned off in GitHub (not in this file: `gh workflow list --all` shows the
+# state), so it makes no runs at all. arm-scheduled-publish.yml turns it on
+# when a push to main leaves a non-draft post dated after today. A run that
+# finds nothing due and nothing scheduled (posts-due.sh --scheduled) turns it
+# off again. A run that triggers a build, fails, or can't read the sitemap
+# leaves it on, so the next run checks again.
+#
+# Manual run (enable first; GitHub won't dispatch a turned-off workflow):
+#   gh workflow enable "Scheduled Publish" && gh workflow run "Scheduled Publish"
+# Same check as a scheduled run; safe at any time. If nothing is due or
+# scheduled, the run turns the schedule back off.
 
 on:
   schedule:
@@ -25,6 +35,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: write # enable/disable this workflow
   contents: read
 
 jobs:
@@ -57,3 +68,18 @@ jobs:
           fi
           curl --fail --silent --show-error -X POST -d '{}' \
             "${NETLIFY_BUILD_HOOK}?trigger_title=Scheduled+publish+%28GitHub+Actions%29"
+
+      - name: Turn the schedule off if nothing is scheduled
+        if: steps.due.outputs.build != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if posts=$(scripts/posts-due.sh --scheduled); then
+            echo "Still scheduled, leaving the schedule on: $posts"
+          else
+            status=$?
+            [ "$status" -eq 1 ] || exit "$status"
+            echo "Nothing due or scheduled; turning the schedule off."
+            gh workflow disable scheduled-publish.yml
+          fi
