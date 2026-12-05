@@ -1,0 +1,40 @@
+name: Arm Scheduled Publish
+
+# Turns Scheduled Publish on when a push to main leaves a non-draft blog post
+# dated after today (UTC), so a future-dated post goes live on its date with
+# no manual step. Scheduled Publish turns itself off once nothing is left to
+# publish; see the header of scheduled-publish.yml for the full cycle.
+#
+# A post dated today or earlier needs nothing here: Netlify's normal deploy of
+# the push publishes it.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "content/blog/**"
+
+permissions:
+  actions: write # enable Scheduled Publish
+  contents: read
+
+jobs:
+  arm:
+    name: Turn the schedule on if a post is scheduled
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Find scheduled posts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if posts=$(scripts/posts-due.sh --scheduled); then
+            echo "Scheduled: $posts"
+            gh workflow enable scheduled-publish.yml
+          else
+            status=$?
+            [ "$status" -eq 1 ] || exit "$status"
+            echo "No post scheduled; nothing to do."
+          fi
