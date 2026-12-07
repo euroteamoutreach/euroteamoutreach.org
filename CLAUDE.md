@@ -81,7 +81,7 @@ npm run lint          # markdownlint + prettier
 
 Hugo version is pinned in `netlify.toml`. Node 22 target runtime.
 
-**Future-dated posts publish themselves.** Production builds leave out posts dated after the build. While a post is waiting, `.github/workflows/scheduled-publish.yml` runs every four hours (`23 */4 * * *`), and if `scripts/posts-due.sh` finds a post that is due but not yet live (not a draft, dated on or before today UTC, missing from the production sitemap), it POSTs a Netlify build hook (repo secret `NETLIFY_BUILD_HOOK`). Otherwise nothing builds. Because the gate checks the live site, each post builds once and a late or dropped GitHub run is caught up by the next one. So a post can be merged early and goes live, with its feed item and MailChimp email, on its date. Keep post dates date-only (`"YYYY-MM-DD"`, as the archetype writes them). The schedule is on only while a post is waiting: `arm-scheduled-publish.yml` turns it on when a push to `main` leaves a non-draft post dated after today (`scripts/posts-due.sh --scheduled`), and a run that finds nothing due and nothing scheduled turns it off again. So merging a future-dated post is the only step; between scheduled posts the workflow is off and makes no runs (`gh workflow list --all` shows its state). A post dated today needs none of this, since Netlify's normal deploy of the push publishes it. To run the check by hand, `gh workflow enable "Scheduled Publish" && gh workflow run "Scheduled Publish"` (GitHub won't dispatch a turned-off workflow; if nothing is due or scheduled, the run turns it back off).
+**Writing and publishing a blog post:** follow [`docs/blogging.md`](docs/blogging.md), the full path from draft to email. In brief, future-dated posts publish themselves: production builds leave out posts dated after the build, so `arm-scheduled-publish.yml` enables `scheduled-publish.yml` when a push to `main` leaves a non-draft future-dated post. Every four hours (`23 */4 * * *`) that workflow builds production only if `scripts/posts-due.sh` finds a post that is due and missing from the live sitemap, and it disables itself once nothing is due or scheduled (`posts-due.sh --scheduled`). Keep post dates date-only (`"YYYY-MM-DD"`). Manual check: `gh workflow enable "Scheduled Publish" && gh workflow run "Scheduled Publish"`.
 
 ## Architecture
 
@@ -113,14 +113,7 @@ Photographic images are served through **ETO's existing Cloudinary account** (al
 
 ### New post images
 
-Upload a post's photos with `scripts/upload-blog-images.rb`, not the Cloudinary console. Console uploads add a random suffix to every public ID (`IMG_4322_ke0gf4`); the script uses IDs you choose, so the post can reference them before the upload.
-
-1. List the photos in `scripts/blog-images/<post>.tsv`, one per line, tab-separated: `image`, a public ID under `blog/YYYY/<post>/` with a descriptive name, and the source (a local file or a URL).
-2. Upload: `op run --env-file <secrets file> -- ruby scripts/upload-blog-images.rb --manifest scripts/blog-images/<post>.tsv`. Re-runs are safe; existing IDs are skipped.
-3. Verify: the same command with `--verify` (no credentials needed). Every ID must deliver.
-4. Reference the IDs in the post and commit the manifest with it, as the record of where each photo came from.
-
-Credentials are `CLOUDINARY_API_KEY` / `CLOUDINARY_API_SECRET`, held in 1Password as a standing Master Admin key used only for blog uploads; the secrets file outside the repo holds `op://<vault>/<item>/<field>` references, which `op run` resolves for that one process.
+Upload a post's photos with `scripts/upload-blog-images.rb` and a manifest in `scripts/blog-images/`, never the Cloudinary console (it adds random suffixes to public IDs). Steps and credentials: [`docs/blogging.md`](docs/blogging.md) §3 "Photos". The upload key comes from 1Password via `op run` at run time; never commit it.
 
 ### Analytics — Umami
 
