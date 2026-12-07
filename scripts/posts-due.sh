@@ -4,6 +4,10 @@
 # sitemap. Exits 0 if any are found, 1 if none, 2 on error (including a failed
 # sitemap fetch, so a network problem fails the run instead of guessing).
 #
+# With --scheduled it lists instead the non-draft posts dated after today
+# (exit 0 if any, 1 if none) and doesn't fetch the sitemap. The workflows use
+# it to switch the Scheduled Publish schedule on and off.
+#
 # The scheduled-publish workflow runs this every few hours and triggers a
 # Netlify production build only when it finds a post. Checking the live site,
 # not the calendar, means each post builds once (later runs find it in the
@@ -18,10 +22,17 @@
 # part only. The permalink is /blog/<slug>/, the slug from front matter (the
 # archetype always sets it), else the file name.
 #
-# Usage: scripts/posts-due.sh
+# Usage: scripts/posts-due.sh [--scheduled]
 # Env:   SITEMAP_URL (default: production sitemap; file:// works for tests)
 #        TODAY       (YYYY-MM-DD, default: today UTC; for tests)
 set -euo pipefail
+
+mode=due
+case "${1:-}" in
+  "") ;;
+  --scheduled) mode=scheduled ;;
+  *) echo "posts-due: unknown argument '$1'" >&2; exit 2 ;;
+esac
 
 base="https://euroteamoutreach.org"
 sitemap_url="${SITEMAP_URL:-$base/sitemap.xml}"
@@ -33,13 +44,15 @@ fi
 
 cd "$(dirname "$0")/.."
 
-if ! sitemap=$(curl --fail --silent --show-error --location --max-time 30 "$sitemap_url"); then
-  echo "posts-due: could not fetch $sitemap_url" >&2
-  exit 2
-fi
-if ! grep -q '<loc>' <<<"$sitemap"; then
-  echo "posts-due: $sitemap_url has no <loc> entries" >&2
-  exit 2
+if [[ "$mode" == due ]]; then
+  if ! sitemap=$(curl --fail --silent --show-error --location --max-time 30 "$sitemap_url"); then
+    echo "posts-due: could not fetch $sitemap_url" >&2
+    exit 2
+  fi
+  if ! grep -q '<loc>' <<<"$sitemap"; then
+    echo "posts-due: $sitemap_url has no <loc> entries" >&2
+    exit 2
+  fi
 fi
 
 found=1
@@ -49,7 +62,14 @@ for post in content/blog/*.md; do
   front=$(awk 'NR==1 && $0!="---" {exit} NR>1 && $0=="---" {exit} NR>1 {print}' "$post")
   grep -qE '^draft:[[:space:]]*true' <<<"$front" && continue
   date=$(sed -n 's/^date:[[:space:]]*["'\'']\{0,1\}\([0-9]\{4\}-[0-9][0-9]-[0-9][0-9]\).*/\1/p' <<<"$front" | head -1)
-  [[ -n "$date" && ! "$date" > "$today" ]] || continue
+  [[ -n "$date" ]] || continue
+  if [[ "$mode" == scheduled ]]; then
+    [[ "$date" > "$today" ]] || continue
+    echo "$post"
+    found=0
+    continue
+  fi
+  [[ ! "$date" > "$today" ]] || continue
   slug=$(sed -n 's/^slug:[[:space:]]*["'\'']\{0,1\}\([^"'\'']*\)["'\'']\{0,1\}[[:space:]]*$/\1/p' <<<"$front" | head -1)
   slug="${slug:-$(basename "$post" .md)}"
   grep -qF "<loc>$base/blog/$slug/</loc>" <<<"$sitemap" && continue
