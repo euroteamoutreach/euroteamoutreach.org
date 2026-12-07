@@ -6,12 +6,12 @@ The consolidated website for **Euro Team Outreach, Inc.** — a US-based Christi
 
 This Hugo site replaces and consolidates four legacy web properties into one:
 
-| Legacy property      | Stack     | Fate                                                       |
-| -------------------- | --------- | ---------------------------------------------------------- |
+| Legacy property | Stack | Fate |
+| --- | --- | --- |
 | euroteamoutreach.org | Middleman | The umbrella site + 2017–2025 blog archive → migrated here |
-| getbiblefirst.com    | Middleman | → `/bible-first` (Phase 2)                                 |
-| cmoproject.org       | Middleman | → `/cmo` museum page (Phase 2)                             |
-| ugoproject.org       | Notion    | → `/ugo` (MVP, critical path)                              |
+| getbiblefirst.com | Middleman | → `/bible-first` (Phase 2) |
+| cmoproject.org | Middleman | → `/cmo` museum page (Phase 2) |
+| ugoproject.org | Notion | → `/ugo` (MVP, critical path) |
 
 **Tech stack:** Hugo · Tailwind CSS v4 · Alpine.js · Netlify · Cloudinary (images) · Umami (analytics) · Givebutter (donations) · Netlify Forms
 
@@ -44,14 +44,14 @@ Fill in the front matter, set `draft: false`, and merge. A post dated today goes
 
 ## Documentation
 
-| File                            | Purpose                                                               |
-| ------------------------------- | --------------------------------------------------------------------- |
-| `CLAUDE.md`                     | Project guide — stack, conventions, workflow                          |
-| `docs/blogging.md`              | Writing and publishing a blog post: draft, photos, scheduling, email  |
-| `docs/prd/README.md`            | PRD index — start here for any feature question                       |
-| `docs/prd/ROADMAP.md`           | Task list with checkboxes, one PR per item                            |
-| `docs/prd/CHANGELOG.md`         | PRD deviation log                                                     |
-| `docs/domain-redirects.md`      | Where each satellite domain's redirect lives (`ugoproject.org`, …)    |
+| File | Purpose |
+| --- | --- |
+| `CLAUDE.md` | Project guide — stack, conventions, workflow |
+| `docs/blogging.md` | Writing and publishing a blog post: draft, photos, scheduling, email |
+| `docs/prd/README.md` | PRD index — start here for any feature question |
+| `docs/prd/ROADMAP.md` | Task list with checkboxes, one PR per item |
+| `docs/prd/CHANGELOG.md` | PRD deviation log |
+| `docs/domain-redirects.md` | Where each satellite domain's redirect lives (`ugoproject.org`, …) |
 | `docs/dns-rollback-snapshot.md` | Route 53 snapshot and rollback for the `euroteamoutreach.org` cutover |
 
 ## Sister projects

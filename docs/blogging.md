@@ -29,18 +29,18 @@ To move a post to another day, rename the file and change both `slug` and `date`
 
 ## 2. Front matter
 
-| Field         | What to put                                                                                                                                                                                                                                                                                            |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `title`       | The headline.                                                                                                                                                                                                                                                                                          |
-| `date`        | Date only, quoted: `"2027-03-15"`. It is the publish date (see step 6). Never add a time.                                                                                                                                                                                                              |
-| `author`      | A plain name, e.g. `Joshua Steele`. Leave empty to show none.                                                                                                                                                                                                                                          |
-| `draft`       | `true` while writing. **Set `false` before merging**, or the post never publishes.                                                                                                                                                                                                                     |
+| Field | What to put |
+| --- | --- |
+| `title` | The headline. |
+| `date` | Date only, quoted: `"2027-03-15"`. It is the publish date (see step 6). Never add a time. |
+| `author` | A plain name, e.g. `Joshua Steele`. Leave empty to show none. |
+| `draft` | `true` while writing. **Set `false` before merging**, or the post never publishes. |
 | `description` | **The email excerpt.** MailChimp emails the cover, then this text, then a "Read more" button, and it is also the post's card text on `/blog/` and its link-preview text. Write a paragraph a subscriber would want to read, usually the post's opening paragraph. Plain text: Markdown isn't rendered. |
-| `tags`        | One or more from the fixed list: `bible-first` · `cmo` · `good-and-evil` · `team` · `ugo` · `war`. Spelled as on ofreport. Every post is about Ukraine, so there is no `ukraine` tag. Add a new tag only on purpose.                                                                                   |
-| `cover`       | A Cloudinary public ID, e.g. `blog/2027/spring-update/cover`. Shown on the post, its card, and in the email.                                                                                                                                                                                           |
-| `caption`     | Optional caption under the cover.                                                                                                                                                                                                                                                                      |
-| `slug`        | Set by the archetype from the file name. Leave it.                                                                                                                                                                                                                                                     |
-| `aliases`     | Leave empty. It holds legacy URLs for the migrated posts.                                                                                                                                                                                                                                              |
+| `tags` | One or more from the fixed list: `bible-first` · `cmo` · `good-and-evil` · `team` · `ugo` · `war`. Spelled as on ofreport. Every post is about Ukraine, so there is no `ukraine` tag. Add a new tag only on purpose. |
+| `cover` | A Cloudinary public ID, e.g. `blog/2027/spring-update/cover`. Shown on the post, its card, and in the email. |
+| `caption` | Optional caption under the cover. |
+| `slug` | Set by the archetype from the file name. Leave it. |
+| `aliases` | Leave empty. It holds legacy URLs for the migrated posts. |
 
 House style applies to posts too: "Lviv", lowercase "russia", KJV for Scripture, capitalised pronouns for God (see `CLAUDE.md` "Copy & Style Conventions").
 

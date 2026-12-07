@@ -45,12 +45,12 @@ Joshua holds a Tailwind Plus subscription. Licensed snippets live locally in `do
 
 ## Handling Ambiguity
 
-| Decide and move                                   | Stop and ask Joshua                                         |
-| ------------------------------------------------- | ----------------------------------------------------------- |
-| Reversible edits — layout, styling, copy tweaks   | A new page/route, or any change to an existing URL          |
-| Implementation details the PRD leaves unspecified | Anything that contradicts or amends the PRD                 |
-| Lint, formatting, docs cleanup                    | Donation flow, form behavior, or the designation model      |
-|                                                   | Anything touching the memorial team page or a sensitive bio |
+| Decide and move | Stop and ask Joshua |
+| --- | --- |
+| Reversible edits — layout, styling, copy tweaks | A new page/route, or any change to an existing URL |
+| Implementation details the PRD leaves unspecified | Anything that contradicts or amends the PRD |
+| Lint, formatting, docs cleanup | Donation flow, form behavior, or the designation model |
+| | Anything touching the memorial team page or a sensitive bio |
 
 The test: if it's easily reversed, decide and move. **URL continuity, the donation flow, and the two forms are load-bearing** — treat them as interfaces, not implementation details.
 
@@ -166,12 +166,12 @@ The **Fallen Defender Fund** is **cause-framed** and **never** earmarked to any 
 
 ## Key Files
 
-| File                               | Purpose                                                 |
-| ---------------------------------- | ------------------------------------------------------- |
-| `docs/prd/README.md`               | PRD index — start here for any feature question         |
-| `docs/prd/ROADMAP.md`              | Task list with checkboxes, one PR per item              |
-| `docs/prd/CHANGELOG.md`            | PRD deviation log — update before merging any deviation |
-| `../planning/DECISIONS.md`         | The numbered decision log (the _why_)                   |
-| `~/.claude/docs/label-taxonomy.md` | Work type labels, branch naming, board config           |
+| File | Purpose |
+| --- | --- |
+| `docs/prd/README.md` | PRD index — start here for any feature question |
+| `docs/prd/ROADMAP.md` | Task list with checkboxes, one PR per item |
+| `docs/prd/CHANGELOG.md` | PRD deviation log — update before merging any deviation |
+| `../planning/DECISIONS.md` | The numbered decision log (the _why_) |
+| `~/.claude/docs/label-taxonomy.md` | Work type labels, branch naming, board config |
 
 **Always consult the relevant PRD file before implementing a feature.**
