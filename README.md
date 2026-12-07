@@ -6,12 +6,12 @@ The consolidated website for **Euro Team Outreach, Inc.** — a US-based Christi
 
 This Hugo site replaces and consolidates four legacy web properties into one:
 
-| Legacy property | Stack | Fate |
-| --- | --- | --- |
+| Legacy property      | Stack     | Fate                                                       |
+| -------------------- | --------- | ---------------------------------------------------------- |
 | euroteamoutreach.org | Middleman | The umbrella site + 2017–2025 blog archive → migrated here |
-| getbiblefirst.com | Middleman | → `/bible-first` (Phase 2) |
-| cmoproject.org | Middleman | → `/cmo` museum page (Phase 2) |
-| ugoproject.org | Notion | → `/ugo` (MVP, critical path) |
+| getbiblefirst.com    | Middleman | → `/bible-first` (Phase 2)                                 |
+| cmoproject.org       | Middleman | → `/cmo` museum page (Phase 2)                             |
+| ugoproject.org       | Notion    | → `/ugo` (MVP, critical path)                              |
 
 **Tech stack:** Hugo · Tailwind CSS v4 · Alpine.js · Netlify · Cloudinary (images) · Umami (analytics) · Givebutter (donations) · Netlify Forms
 
@@ -37,24 +37,21 @@ hugo --gc --minify    # production build
 ## Writing a blog post
 
 ```bash
-hugo new content blog/2026-11-24-my-post.md
+hugo new content blog/2027-03-15-my-post.md
 ```
 
-The filename's date-and-slug becomes the URL (`/blog/2026-11-24-my-post/`), and the archetype takes the post's `date` and title from it, so the date in the URL and on the page agree. To move a post to another day, rename the file and change `slug` and `date` to match. Fill in `description`, `cover` (a Cloudinary public ID; post images live under `blog/YYYY/`) and an optional `caption`.
-
-**`description` is the email excerpt.** MailChimp's "ETO Blog" campaign emails each new post as the cover, then the `description`, then a "Read more" button. The same text shows on the post's card on `/blog/` and in link previews. Write it as a paragraph a subscriber would want to read, usually the post's opening paragraph copied in, not a one-line summary. It's plain text: Markdown isn't rendered. This matches ofreport.
-
-New posts start with `draft: true`. Preview locally with `hugo server -D`, but **set `draft: false` before pushing**, since production and deploy previews both build without `-D`. A future `date` shows on a deploy preview (`--buildFuture`) but stays hidden in production until that date. Once a post is live, MailChimp picks it up on the campaign's next scheduled check of `/feed.xml` and emails the list.
+Fill in the front matter, set `draft: false`, and merge. A post dated today goes live with the deploy; a future-dated post goes live on its date by itself, and MailChimp emails it at its next daily check. **The full guide, from draft to email, is [`docs/blogging.md`](docs/blogging.md).**
 
 ## Documentation
 
-| File | Purpose |
-| --- | --- |
-| `CLAUDE.md` | Project guide — stack, conventions, workflow |
-| `docs/prd/README.md` | PRD index — start here for any feature question |
-| `docs/prd/ROADMAP.md` | Task list with checkboxes, one PR per item |
-| `docs/prd/CHANGELOG.md` | PRD deviation log |
-| `docs/domain-redirects.md` | Where each satellite domain's redirect lives (`ugoproject.org`, …) |
+| File                            | Purpose                                                               |
+| ------------------------------- | --------------------------------------------------------------------- |
+| `CLAUDE.md`                     | Project guide — stack, conventions, workflow                          |
+| `docs/blogging.md`              | Writing and publishing a blog post: draft, photos, scheduling, email  |
+| `docs/prd/README.md`            | PRD index — start here for any feature question                       |
+| `docs/prd/ROADMAP.md`           | Task list with checkboxes, one PR per item                            |
+| `docs/prd/CHANGELOG.md`         | PRD deviation log                                                     |
+| `docs/domain-redirects.md`      | Where each satellite domain's redirect lives (`ugoproject.org`, …)    |
 | `docs/dns-rollback-snapshot.md` | Route 53 snapshot and rollback for the `euroteamoutreach.org` cutover |
 
 ## Sister projects
