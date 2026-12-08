@@ -182,17 +182,26 @@
   force = true
 
 # ─────────────────────────────────────────────────────────────────────────────
-# The one legacy page still served from the old Middleman site on S3: the
-# Chepara memorial page, as a 200 rewrite on our own domain. It stays on the
+# What is still served from the old Middleman site on S3, as 200 rewrites on
+# our own domain:
+#
+# /assets/* — the legacy blog's images (and favicon). Past MailChimp RSS
+# emails embedded the legacy feed's /assets/images/blog/… paths, so every old
+# email in an inbox or the campaign archive still loads its pictures from
+# here, and old posts' og:image pointed at them. This site builds nothing
+# under /assets/. The bucket holds more than the local legacy build/ does
+# (the 2025 posts' images), so this proxies rather than copies.
+#
+# /chepara — the Chepara memorial page. It stays on the
 # legacy page until the memorial publishes here, then 301s to /team/chepara/
 # (decision 74). Do not change it before then. Its CSS, JS and images load
 # from the legacy CloudFront asset host, and its links are to paths this site
-# builds or redirects, so nothing else needs to reach S3.
+# builds or redirects, so the page needs nothing else from S3.
 #
 # The S3 website endpoint is HTTP-only; Netlify fetches it server-side, so
 # visitors still see HTTPS. Netlify matches with or without the trailing slash.
 #
-# This replaced a /* catch-all to S3 that covered the launch (#21). Any other
+# Both replaced a /* catch-all to S3 that covered the launch (#21). Any other
 # path that matches no file and no rule now gets layouts/404.html with a 404
 # status. Every legacy URL should be caught by a rule above or in the generated
 # _redirects, so a hit on the 404 page means the redirect map has a hole.
@@ -200,4 +209,8 @@
 [[redirects]]
   from = "/chepara"
   to = "http://euroteamoutreach.org.s3-website-us-east-1.amazonaws.com/chepara/"
+  status = 200
+[[redirects]]
+  from = "/assets/*"
+  to = "http://euroteamoutreach.org.s3-website-us-east-1.amazonaws.com/assets/:splat"
   status = 200
