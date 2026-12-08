@@ -1,0 +1,59 @@
+{{/* ---------------------------------------------------------------------
+     404 — the last line of defense on "no 404s" (#16,
+     docs/prd/05-templates.md §"404 (`404.html`)").
+
+     Netlify serves /404.html, with a 404 status, for any path that matches
+     neither a file nor a redirect rule — on production and deploy previews
+     alike. Every legacy URL should be caught by a rule in netlify.toml or the
+     generated _redirects before it gets here, so a hit on this page means the
+     redirect map has a hole. Umami records the hit at the URL that was asked
+     for, which is how we find the hole.
+
+     Plain on purpose: an apology, the four places most visitors want, and a
+     way to tell us about the broken link. seo.html gives it noindex and no
+     canonical.
+     --------------------------------------------------------------------- */}}
+
+{{ define "main" }}
+  {{/* Resolved through the page tree, so a renamed or removed destination
+       fails the build here instead of sending a lost visitor somewhere that
+       is also missing. */}}
+  {{ $routes := slice
+    (dict "path" "/" "label" "Home" "class" "btn-primary")
+    (dict "path" "/ugo" "label" "UGO" "class" "btn-outline")
+    (dict "path" "/blog" "label" "Blog" "class" "btn-outline")
+    (dict "path" "/give" "label" "Give" "class" "btn-gold")
+  }}
+  {{ $contact := site.GetPage "/contact" }}
+  {{ if not $contact }}{{ errorf "404.html: no page at /contact" }}{{ end }}
+
+  <section class="bg-white">
+    <div class="mx-auto max-w-5xl px-6 py-16 sm:py-20 md:py-24">
+      <p class="font-semibold text-eto-600">404</p>
+      <h1 class="mt-2 text-4xl font-black tracking-tight text-eto-600 sm:text-5xl">
+        Page not found
+      </h1>
+      <p class="mt-4 max-w-prose text-lede text-warm-800">
+        We’re sorry. We couldn’t find the page you were looking for. It may
+        have moved when we rebuilt this site, or the link may have a typo in
+        it.
+      </p>
+
+      <nav aria-label="Where to go from here" class="mt-10 flex flex-wrap gap-4">
+        {{ range $routes }}
+          {{ $page := site.GetPage .path }}
+          {{ if not $page }}{{ errorf "404.html: no page at %s" .path }}{{ end }}
+          <a href="{{ $page.RelPermalink }}" class="btn {{ .class }} focus-ring">
+            {{ .label }}
+          </a>
+        {{ end }}
+      </nav>
+
+      <p class="mt-10 max-w-prose text-body text-warm-800 prose-links">
+        If a link brought you here, whether on our site or somewhere else,
+        please <a href="{{ $contact.RelPermalink }}">let us know</a> where you
+        found it, so we can fix it.
+      </p>
+    </div>
+  </section>
+{{ end }}

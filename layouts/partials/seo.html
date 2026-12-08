@@ -29,12 +29,18 @@
      4. TYPE: blog posts are og:type article, with their publish date;
         every other page is website.
 
+     5. 404: titled "Page not found", noindex, and no canonical. The page is
+        served at whatever URL was asked for, so a canonical pointing at
+        /404.html would be wrong for every one of them.
+
      X reads og:title, og:description, and og:image, so twitter:card is the
      only twitter: tag needed.
      --------------------------------------------------------------------- */ -}}
 {{- /* One title for the tab and the share cards: on a Facebook card a bare
        "Give" says nothing about whose page it is. */ -}}
-{{- $title := cond .IsHome site.Title (printf "%s · %s" .Title site.Title) -}}
+{{- $is404 := eq .Kind "404" -}}
+{{- $pageTitle := cond $is404 "Page not found" .Title -}}
+{{- $title := cond .IsHome site.Title (printf "%s · %s" $pageTitle site.Title) -}}
 {{- $description := or .Description site.Params.description -}}
 {{- $canonical := urls.JoinPath site.Params.canonicalBaseURL .RelPermalink -}}
 {{- $bioPhoto := and .Params.photo .Params.photo.id -}}
@@ -44,9 +50,11 @@
 
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $description }}">
+{{- if not $is404 }}
 <link rel="canonical" href="{{ $canonical }}">
+{{- end }}
 {{- $emptyList := and (eq .Kind "taxonomy") (not .Pages) -}}
-{{- if and hugo.IsProduction (not .Params.noindex) (not $emptyList) }}
+{{- if and hugo.IsProduction (not .Params.noindex) (not $emptyList) (not $is404) }}
 <meta name="robots" content="index,follow">
 {{- else }}
 <meta name="robots" content="noindex,nofollow">
