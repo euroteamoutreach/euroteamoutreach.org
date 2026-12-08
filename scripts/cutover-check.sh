@@ -8,8 +8,8 @@
 #          untouchable records must match docs/dns-rollback-snapshot.md; the
 #          apex and www answers are printed so you can see which side of the
 #          cutover the zone is on.
-#   URLs — built pages, the netlify.toml redirects, and legacy paths served
-#          through the fall-through proxy, each with its expected status.
+#   URLs — built pages, the netlify.toml redirects, the one legacy page still
+#          proxied (/chepara/), and unknown paths, which must get the 404 page.
 #          Every legacy blog post URL (each post's `aliases`) must 301 to its
 #          new page in one hop.
 #   Feed — /feed.xml, which MailChimp's RSS campaign reads, must be well-formed
@@ -93,11 +93,20 @@ done <<'EOF'
 /contact/thanks 301 /thank-you/
 /steele 301 /team/steele/
 /day 301 /team/day/
-# Legacy paths through the fall-through proxy
-/chepara 302 /chepara/
+/abouteto 301 /about/
+/blogs 301 /blog/
+/cmo 302 https://www.cmoproject.org/
+/biblefirst 302 https://getbiblefirst.com/
+/good-and-evil 302 http://goodandevilbook.com/
+# The one legacy page still proxied to S3
+/chepara 200
 /chepara/ 200
-/cmo/ 200
-/biblefirst/ 200
+# Legacy static files, now built from static/
+/pdf/doctrine.pdf 200
+/files/extlinks/eto_150.png 200
+# Unknown paths get the 404 page, at any depth
+/no-such-page 404
+/a/b/no-such-page/ 404
 EOF
 
 # Legacy blog post URLs, read from each post's front matter: the alias is the
