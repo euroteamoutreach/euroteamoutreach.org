@@ -57,7 +57,7 @@ The targets come from Netlify's external-DNS docs (checked 2026-10-09). Route 53
 - The root **TXT** (Search Console), the **`_gh-`** TXT (GitHub), and **`day.`** (legacy S3 alias).
 - The **ACM validation CNAME** — keeps the CloudFront cert renewable, which rollback depends on.
 
-Outside DNS: **leave CloudFront distribution `E17QH79PE13UP8` and the `euroteamoutreach.org` S3 bucket in place.** The Netlify fall-through proxy (`netlify.toml`) fetches the S3 website endpoint directly, so the site depends on the bucket after cutover, and rollback depends on the distribution. Neither is retired until the full migration (Phase 13).
+Outside DNS: **leave CloudFront distribution `E17QH79PE13UP8` and the `euroteamoutreach.org` S3 bucket in place.** The `/chepara` and `/assets/*` proxy rules in `netlify.toml` fetch the S3 website endpoint directly, so the memorial page and the legacy blog images (still loaded by past MailChimp emails) depend on the bucket, and rollback depends on the distribution. Neither is retired until the full migration (Phase 13).
 
 ## Notes affecting the cutover
 

@@ -73,10 +73,9 @@ model:
     - heading: "Aid"
       photo: aid
       body: "Each family receives an aid box — about **{box_price}** of non-perishable food and household essentials: flour, cooking oil, beans, rice, canned meat. Wherever we can, we add fresh bread, baked locally that morning. It will not undo what the war has broken. But it is real food in real hands, and it carries a message of its own: *you have not been forgotten.*"
-  # Pre-UGO track (#21): /good-and-evil/ goes through the fallback proxy to a
-  # legacy redirect stub, which sends the visitor off-site to
-  # goodandevilbook.com (http only). Bible First's own site is live. Both move
-  # to on-site pages in Phase 2.
+  # /good-and-evil/ is a 302 in netlify.toml to goodandevilbook.com (http
+  # only), the legacy vanity slug's destination. Bible First's own site is
+  # live. Both move to on-site pages with #62.
   links:
     - label: "Learn about Good and Evil"
       href: "/good-and-evil/"

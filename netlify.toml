@@ -53,9 +53,7 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
-# Legacy giving URLs → /give/ (redirect-map.md, 07-donations.md). These MUST
-# sit above the fall-through below, or it would keep proxying the legacy
-# /donate page. /donate/* also catches /donate/thanks/, the legacy post-gift
+# Legacy giving URLs → /give/ (redirect-map.md, 07-donations.md). /donate/* also catches /donate/thanks/, the legacy post-gift
 # page; Givebutter sends its own receipt, so there is no thank-you page to keep.
 # Netlify matches with or without the trailing slash, so one rule covers both.
 [[redirects]]
@@ -75,7 +73,7 @@
   force = true
 
 # The legacy Formspree confirmation page → the Connect form's no-JS fallback
-# (08-forms.md). Above the fall-through for the same reason as the rules above.
+# (08-forms.md).
 [[redirects]]
   from = "/contact/thanks"
   to = "/thank-you/"
@@ -83,10 +81,9 @@
   force = true
 
 # Legacy team bios lived at the root; they now nest under /team/
-# (10-url-preservation.md). Above the fall-through, like the rules above.
-# /chepara is deliberately ABSENT: it keeps falling through to the legacy
-# page until the memorial publishes, then 301s to /team/chepara/
-# (decision 74). Do not add it here before then.
+# (10-url-preservation.md). /chepara is deliberately ABSENT: it is proxied
+# to the legacy page at the end of this file until the memorial publishes,
+# then 301s to /team/chepara/ (decision 74). Do not add it here before then.
 [[redirects]]
   from = "/day"
   to = "/team/day/"
@@ -109,7 +106,7 @@
   force = true
 
 # Page 1 of a paginated list → the list itself, as a real 301 (see hugo.toml
-# [pagination]). Above the fall-through, like the rules above.
+# [pagination]).
 [[redirects]]
   from = "/blog/page/1"
   to = "/blog/"
@@ -121,26 +118,99 @@
   status = 301
   force = true
 
+# Legacy vanity slugs (planning/inventory/euroteamoutreach.org.md §6D). On the
+# legacy site each was an S3 object holding a meta-refresh page; these send the
+# same visitors to the same places as real redirects. The two internal ones are
+# permanent. The rest are 302s on purpose: they go to the external ministry
+# sites only until those ministries have pages here (#62, #98), and then the
+# slugs move to them as 301s (#135). A 301 now would be cached by browsers
+# indefinitely and outlive that move.
+[[redirects]]
+  from = "/abouteto"
+  to = "/about/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/blogs"
+  to = "/blog/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/cmo"
+  to = "https://www.cmoproject.org/"
+  status = 302
+  force = true
+[[redirects]]
+  from = "/cmomovie"
+  to = "https://www.cmoproject.org/movie/"
+  status = 302
+  force = true
+[[redirects]]
+  from = "/cmotrailer"
+  to = "https://www.cmoproject.org/movie-trailer/"
+  status = 302
+  force = true
+[[redirects]]
+  from = "/biblefirst"
+  to = "https://getbiblefirst.com/"
+  status = 302
+  force = true
+[[redirects]]
+  from = "/bftv"
+  to = "https://getbiblefirst.com/"
+  status = 302
+  force = true
+[[redirects]]
+  from = "/cbc"
+  to = "https://getbiblefirst.com/"
+  status = 302
+  force = true
+[[redirects]]
+  from = "/biblefirstcourses"
+  to = "https://getbiblefirst.com/"
+  status = 302
+  force = true
+[[redirects]]
+  from = "/good-and-evil"
+  to = "http://goodandevilbook.com/"
+  status = 302
+  force = true
+[[redirects]]
+  from = "/pictures"
+  to = "https://www.facebook.com/euroteamoutreach/photos"
+  status = 302
+  force = true
+
 # ─────────────────────────────────────────────────────────────────────────────
-# TEMPORARY — legacy fall-through for the pre-UGO launch track (#21).
+# What is still served from the old Middleman site on S3, as 200 rewrites on
+# our own domain:
 #
-# Any path this site does not build is served from the legacy Middleman site on
-# S3, as a 200 rewrite on our own domain, so no legacy URL 404s at cutover.
-# Non-forced: Netlify applies it only when no file exists at the path, so every
-# page this site DOES build wins. The blog's legacy post URLs never reach it:
-# their 301s are in the generated _redirects file (layouts/index.redirects),
-# which Netlify reads before this file.
+# /assets/* — the legacy blog's images (and favicon). Past MailChimp RSS
+# emails embedded the legacy feed's /assets/images/blog/… paths, so every old
+# email in an inbox or the campaign archive still loads its pictures from
+# here, and old posts' og:image pointed at them. This site builds nothing
+# under /assets/. The bucket holds more than the local legacy build/ does
+# (the 2025 posts' images), so this proxies rather than copies.
+#
+# /chepara — the Chepara memorial page. It stays on the
+# legacy page until the memorial publishes here, then 301s to /team/chepara/
+# (decision 74). Do not change it before then. Its CSS, JS and images load
+# from the legacy CloudFront asset host, and its links are to paths this site
+# builds or redirects, so the page needs nothing else from S3.
 #
 # The S3 website endpoint is HTTP-only; Netlify fetches it server-side, so
-# visitors still see HTTPS. Legacy CSS/JS/images load from its own CloudFront
-# asset host, not same-domain paths, so they do not collide with ours.
+# visitors still see HTTPS. Netlify matches with or without the trailing slash.
 #
-# ⚠️ KEEP THIS THE LAST [[redirects]] RULE. Netlify takes the first match, and a
-# /* catch-all shadows every rule below it. Add new redirects ABOVE this one.
-#
-# Remove when the full redirect map (Phase 13) lands.
+# Both replaced a /* catch-all to S3 that covered the launch (#21). Any other
+# path that matches no file and no rule now gets layouts/404.html with a 404
+# status. Every legacy URL should be caught by a rule above or in the generated
+# _redirects, so a hit on the 404 page means the redirect map has a hole.
 # ─────────────────────────────────────────────────────────────────────────────
 [[redirects]]
-  from = "/*"
-  to = "http://euroteamoutreach.org.s3-website-us-east-1.amazonaws.com/:splat"
+  from = "/chepara"
+  to = "http://euroteamoutreach.org.s3-website-us-east-1.amazonaws.com/chepara/"
+  status = 200
+[[redirects]]
+  from = "/assets/*"
+  to = "http://euroteamoutreach.org.s3-website-us-east-1.amazonaws.com/assets/:splat"
   status = 200
