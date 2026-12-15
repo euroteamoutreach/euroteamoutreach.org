@@ -44,7 +44,7 @@ expect_dns euroteamoutreach.org NS "ns-1105.awsdns-10.org. ns-1743.awsdns-25.co.
 # Two values: Search Console verification, and SPF for Google Workspace
 # (added 2026-11-17; docs/dns-rollback-snapshot.md "Email authentication records").
 expect_dns euroteamoutreach.org TXT '"google-site-verification=yQARd7bJ9hk4P8TU8FkEEqv2OKq69emYUmoWzUByEhw" "v=spf1 include:_spf.google.com ~all"'
-expect_dns _dmarc.euroteamoutreach.org TXT '"v=DMARC1; p=none; rua=mailto:info@euroteamoutreach.org"'
+expect_dns _dmarc.euroteamoutreach.org TXT '"v=DMARC1; p=quarantine; rua=mailto:info@euroteamoutreach.org"'
 expect_dns pm-bounces.euroteamoutreach.org CNAME "pm.mtasv.net."
 expect_dns lens.euroteamoutreach.org A "66.241.125.56"
 expect_dns lens.euroteamoutreach.org AAAA "2a09:8280:1::de:9193:0"

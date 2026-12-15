@@ -51,7 +51,7 @@ The targets come from Netlify's external-DNS docs (checked 2026-10-09). Route 53
 
 ## What must NOT be touched
 
-- **Mail:** `MX`, `_dmarc` TXT, the `_domainkey` DKIM TXT, `pm-bounces` CNAME. ETO's email runs through Google Workspace and Postmark. Since 2026-11-17 this also covers the SPF value in the root TXT, the `google._domainkey` TXT, and the MailChimp `k2`/`k3` CNAMEs (see "Email authentication records").
+- **Mail:** `MX`, `_dmarc` TXT, the `_domainkey` DKIM TXT, `pm-bounces` CNAME. ETO's email runs through Google Workspace and Postmark. Since 2026-11-17 this also covers the SPF value in the root TXT, the `google._domainkey` TXT, and the MailChimp `k2`/`k3` CNAMEs (see "Email authentication records"). The `_dmarc` value changed on 2026-12-15 (see "DMARC policy").
 - **`lens.euroteamoutreach.org`** A + AAAA — the shared Umami instance on Fly.io, serving every site in the network.
 - **NS** and **SOA** — zone delegation.
 - The root **TXT** (Search Console), the **`_gh-`** TXT (GitHub), and **`day.`** (legacy S3 alias).
@@ -106,11 +106,24 @@ The domain had no SPF record and Google Workspace wasn't signing with DKIM, so s
 
 - **Postmark needs no SPF entry.** Its envelope sender is `pm-bounces.euroteamoutreach.org`, which passes through the existing CNAME, and it signs with its own `_domainkey` key.
 - **MailChimp needs no SPF entry either.** Its envelope sender is `mandrillapp.com`, so it aligns with DMARC through DKIM (the `k2`/`k3` CNAMEs), not SPF.
-- **DMARC was left as it was.** MailChimp's setup screen suggests `v=DMARC1; p=none;`, but replacing ours with that would drop the `rua` reports to info@.
-- **SPF ends in `~all`, not `-all`.** Mail from a sender not listed is marked suspicious, not rejected. Tighten it, and the DMARC policy, only after the reports show no legitimate failures.
+- **DMARC was left as it was at this point** (the policy was tightened on 2026-12-15; see the next section). MailChimp's setup screen suggests `v=DMARC1; p=none;`, but replacing ours with that would drop the `rua` reports to info@.
+- **SPF ends in `~all`, not `-all`.** Mail from a sender not listed is marked suspicious, not rejected. Tighten it only after the reports show no legitimate failures.
 - **The apex TXT is one record holding two values.** Route 53 replaces all of a record's values together, so any change to it must carry both the Search Console and the SPF values, or one is lost.
 
 **To undo:** delete the `google._domainkey` TXT and the `k2`/`k3` CNAMEs, and set the apex TXT back to only the `google-site-verification` value. Click "Stop authentication" in the Workspace Admin console before deleting the Google key, or Workspace mail will fail DKIM.
+
+## DMARC policy (changed 2026-12-15)
+
+The policy moved from `p=none` (report only) to `p=quarantine`, which asks receiving servers to treat mail that fails DMARC as suspicious, usually by sending it to spam. Verified live the same day.
+
+| Record name | Type | Before | After | TTL |
+| --- | --- | --- | --- | --- |
+| `_dmarc.euroteamoutreach.org` | TXT | `v=DMARC1; p=none; rua=mailto:info@euroteamoutreach.org` | `v=DMARC1; p=quarantine; rua=mailto:info@euroteamoutreach.org` | 300 (unchanged) |
+
+- **Why it was safe to tighten:** the DMARC aggregate reports from Nov 18 to Dec 11, after the records above went in, showed 229 of 230 messages passing. A test message from Google Workspace passed SPF, DKIM, and DMARC.
+- **Reports still go to info@.** The `rua` address is unchanged.
+
+**To undo:** set the `_dmarc` TXT back to the "Before" value. Keep the `rua` part, or the reports stop. Resolvers may hold the old answer for up to the 300s TTL.
 
 ## Appendix — byte-exact capture
 
