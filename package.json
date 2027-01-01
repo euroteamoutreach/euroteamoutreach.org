@@ -12,9 +12,9 @@
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",
     "@tailwindcss/typography": "^0.5.20",
-    "alpinejs": "^3.17.5",
-    "markdownlint-cli2": "^0.24.2",
-    "prettier": "^3.10.1",
+    "alpinejs": "^3.17.6",
+    "markdownlint-cli2": "^0.25.0",
+    "prettier": "^3.10.3",
     "tailwindcss": "^4.3.5"
   }
 }
